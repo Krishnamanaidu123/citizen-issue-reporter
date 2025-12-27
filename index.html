@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Issue Reporter - Report Infrastructure Issues</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-city header-icon"></i>
+                <h1>Citizen Issue Reporter</h1>
+                <p>Report infrastructure issues in your city</p>
+            </div>
+        </header>
+
+        <!-- Main Form -->
+        <main class="form-container" id="formContainer">
+            <div class="form-card">
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Location</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Issue</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Submit</span>
+                    </div>
+                </div>
+
+                <form id="issueForm">
+                    <!-- Step 1: Location -->
+                    <div class="form-step active" data-step="1">
+                        <h2><i class="fas fa-map-marker-alt"></i> Select Location</h2>
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <select id="city" required>
+                                <option value="">Select City</option>
+                                <option value="Visakhapatnam">Visakhapatnam</option>
+                                <option value="Vijayawada">Vijayawada</option>
+                                <option value="Guntur">Guntur</option>
+                                <option value="Rajahmundry">Rajahmundry</option>
+                                <option value="Kakinada">Kakinada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Area/Locality <span class="required">*</span></label>
+                            <select id="area" required>
+                                <option value="">Select Area</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="street">Street/Road <span class="required">*</span></label>
+                            <input type="text" id="street" placeholder="e.g., Main Road, Beach Road" required>
+                        </div>
+                        <button type="button" class="btn-next" onclick="nextStep(2)">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Issue Details -->
+                    <div class="form-step" data-step="2">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Report Issue</h2>
+                        <div class="issue-categories">
+                            <label class="category-card" data-issue="pothole">
+                                <input type="radio" name="issueType" value="pothole" required>
+                                <i class="fas fa-road"></i>
+                                <span>Potholes</span>
+                            </label>
+                            <label class="category-card" data-issue="streetlight">
+                                <input type="radio" name="issueType" value="streetlight" required>
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Street Lights</span>
+                            </label>
+                            <label class="category-card" data-issue="drainage">
+                                <input type="radio" name="issueType" value="drainage" required>
+                                <i class="fas fa-tint"></i>
+                                <span>Drainage</span>
+                            </label>
+                            <label class="category-card" data-issue="waste">
+                                <input type="radio" name="issueType" value="waste" required>
+                                <i class="fas fa-trash"></i>
+                                <span>Waste Management</span>
+                            </label>
+                            <label class="category-card" data-issue="water">
+                                <input type="radio" name="issueType" value="water" required>
+                                <i class="fas fa-tint-slash"></i>
+                                <span>Water Supply</span>
+                            </label>
+                            <label class="category-card" data-issue="other">
+                                <input type="radio" name="issueType" value="other" required>
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>Other</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description <span class="required">*</span></label>
+                            <textarea id="description" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="urgency">Urgency Level</label>
+                            <select id="urgency">
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="step-buttons">
+                            <button type="button" class="btn-prev" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn-next" onclick="nextStep(3)">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Review & Submit -->
+                    <div class="form-step" data-step="3">
+                        <h2><i class="fas fa-clipboard-check"></i> Review & Submit</h2>
+                        <div class="review-summary">
+                            <div class="review-item">
+                                <span>Location:</span>
+                                <span id="reviewLocation">-</span>
+                            </div>
+                            <div class="review-item">
+                                <span>Issue Type:</span>
+                                <span id="reviewIssue">-</span>
+                            </div>
+                            <div class="review-item">
+                                <span>Description:</span>
+                                <span id="reviewDesc">-</span>
+                            </div>
+                            <div class="review-item">
+                                <span>Urgency:</span>
+                                <span id="reviewUrgency">-</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email for Confirmation <span class="required">*</span></label>
+                            <input type="email" id="email" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="step-buttons">
+                            <button type="button" class="btn-prev" onclick="prevStep(2)">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-paper-plane"></i> Submit Issue
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2>Issue Reported Successfully!</h2>
+                <p>Your issue has been submitted to the municipal authorities.</p>
+                <div class="reference-details">
+                    <div class="ref-id">
+                        <strong>Reference ID:</strong>
+                        <span id="generatedRefId"></span>
+                    </div>
+                    <div class="ref-date">
+                        <strong>Date:</strong>
+                        <span id="submitDate"></span>
+                    </div>
+                </div>
+                <p class="email-note">✅ Confirmation email sent to your registered email address</p>
+                <button onclick="resetForm()" class="btn-primary">Report Another Issue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
